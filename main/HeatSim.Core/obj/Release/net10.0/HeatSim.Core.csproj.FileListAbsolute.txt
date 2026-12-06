@@ -1,0 +1,11 @@
+D:\oop\project\heatSimulation\src\HeatSim.Core\bin\Release\net10.0\HeatSim.Core.deps.json
+D:\oop\project\heatSimulation\src\HeatSim.Core\bin\Release\net10.0\HeatSim.Core.dll
+D:\oop\project\heatSimulation\src\HeatSim.Core\bin\Release\net10.0\HeatSim.Core.pdb
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.AssemblyInfoInputs.cache
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.AssemblyInfo.cs
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.csproj.CoreCompileInputs.cache
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.dll
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\refint\HeatSim.Core.dll
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\HeatSim.Core.pdb
+D:\oop\project\heatSimulation\src\HeatSim.Core\obj\Release\net10.0\ref\HeatSim.Core.dll
