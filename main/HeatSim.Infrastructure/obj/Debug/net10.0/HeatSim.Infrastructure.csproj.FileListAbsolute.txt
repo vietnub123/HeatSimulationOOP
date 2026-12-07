@@ -1,0 +1,15 @@
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\bin\Debug\net10.0\HeatSim.Infrastructure.deps.json
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\bin\Debug\net10.0\HeatSim.Infrastructure.dll
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\bin\Debug\net10.0\HeatSim.Infrastructure.pdb
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\bin\Debug\net10.0\HeatSim.Core.dll
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\bin\Debug\net10.0\HeatSim.Core.pdb
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.csproj.AssemblyReference.cache
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.AssemblyInfoInputs.cache
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.AssemblyInfo.cs
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.csproj.CoreCompileInputs.cache
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim..BE714E51.Up2Date
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.dll
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\refint\HeatSim.Infrastructure.dll
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\HeatSim.Infrastructure.pdb
+D:\oop\project\heatSimulation\src\HeatSim.Infrastructure\obj\Debug\net10.0\ref\HeatSim.Infrastructure.dll
