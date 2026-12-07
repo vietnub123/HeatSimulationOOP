@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../HeatSim.Infrastructure/HeatSim.Infrastructure.csproj" /></ItemGroup></Project>

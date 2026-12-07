@@ -1,0 +1,397 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% Ho tro tieng Viet chuan voi pdflatex
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Cac goi ho tro do hoa, so do khoi, code va bang bieu
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{listings}
+\usepackage{booktabs}
+
+% Cau hinh giao dien Madrid voi bang mau Ky thuat / Mo phong nhiet
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{NavyPrimary}{HTML}{1B365D}
+\definecolor{ThermalOrange}{HTML}{D9531E}
+\definecolor{LightBg}{HTML}{F4F6F9}
+\definecolor{CodeBg}{HTML}{F8F9FA}
+\definecolor{TextDark}{HTML}{222222}
+
+\setbeamercolor{palette primary}{bg=NavyPrimary, fg=white}
+\setbeamercolor{palette secondary}{bg=ThermalOrange, fg=white}
+\setbeamercolor{palette tertiary}{bg=NavyPrimary, fg=white}
+\setbeamercolor{structure}{fg=NavyPrimary}
+\setbeamercolor{frametitle}{bg=NavyPrimary, fg=white}
+\setbeamercolor{block title}{bg=NavyPrimary, fg=white}
+\setbeamercolor{block body}{bg=LightBg, fg=TextDark}
+\setbeamercolor{block title alerted}{bg=ThermalOrange, fg=white}
+\setbeamercolor{block body alerted}{bg=LightBg, fg=TextDark}
+
+% Xoa thanh dieu huong mac dinh, tuy chinh footer gon gang
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.45\paperwidth,ht=2.4ex,dp=1ex,left]{author in head/foot}%
+			\hspace*{2ex}\textbf{HeatSim} --- Mo phong truyen nhiet 2D (C\# / .NET)
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.35\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+			\insertshortsubtitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right]{date in head/foot}%
+			Slide \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+	\end{beamercolorbox}}%
+	\vskip0pt%
+}
+
+% Cau hinh hien thi code C# (dung ASCII khong dau ben trong lstlisting de pdflatex khong loi)
+\lstdefinestyle{csharpstyle}{
+	language=[Sharp]C,
+	backgroundcolor=\color{CodeBg},
+	basicstyle=\ttfamily\scriptsize,
+	keywordstyle=\color{NavyPrimary}\bfseries,
+	stringstyle=\color{ThermalOrange},
+	commentstyle=\color{gray}\itshape,
+	frame=single,
+	rulecolor=\color{gray!40},
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=2
+}
+\lstset{style=csharpstyle}
+
+% Style chung cho cac khoi TikZ
+\tikzset{
+	layerbox/.style={rectangle, rounded corners=4pt, draw=NavyPrimary, thick, fill=LightBg, text width=3.4cm, align=center, minimum height=1.3cm, font=\small},
+	corebox/.style={rectangle, rounded corners=4pt, draw=ThermalOrange, very thick, fill=ThermalOrange!10, text width=4.2cm, align=center, minimum height=1.5cm, font=\small},
+	umlbox/.style={rectangle, draw=NavyPrimary, thick, fill=white, text width=3.8cm, align=left, font=\scriptsize, inner sep=5pt},
+	flownode/.style={rectangle, rounded corners=3pt, draw=NavyPrimary, thick, fill=LightBg, text width=2.4cm, align=center, minimum height=1.1cm, font=\scriptsize},
+	arrow/.style={-{Stealth[scale=1.1]}, thick, draw=NavyPrimary}
+}
+
+% Thong tin trang bia
+\title[HeatSim 2D]{\textbf{HeatSim: Hệ Thống Mô Phỏng Truyền Nhiệt 2D}}
+\subtitle{Kiến Trúc Hướng Đối Tượng, SOLID \& Design Patterns trên C\# / .NET}
+\author[Nhóm 2 Thành Viên]{Thành viên 1 \& Thành viên 2}
+\institute[Đồ Án LTHĐT]{Báo cáo Thiết kế \& Cài đặt Phần mềm (\texttt{HeatSim.slnx})}
+\date{Thời lượng trình bày: 15 Phút (10p Thuyết trình + 5p Demo \& Vấn đáp)}
+
+\begin{document}
+	
+	% ==============================================================================
+	% SLIDE 1: MO DAU & BAI TOAN
+	% ==============================================================================
+	\begin{frame}[plain]
+		\titlepage
+		\begin{center}
+			\begin{tikzpicture}
+				\node[fill=ThermalOrange!15, draw=ThermalOrange, rounded corners=4pt, inner sep=6pt, font=\footnotesize] {
+					\textbf{Bài toán cốt lõi:} Rời rạc hóa tấm 2D thành lưới ô điều khiển, tính thông lượng nhiệt qua các mặt \& biên theo từng bước thời gian $\Delta t$ ổn định.
+				};
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 2: KIEN TRUC PHAN TANG & PHAN CONG NHOM
+	% ==============================================================================
+	\begin{frame}{1. Kiến Trúc Phân Tầng \& Phân Công Thành Viên}
+		\subtitle{Thời lượng: 1.5 phút | Trình bày: Thành viên 1}
+		\begin{columns}[T]
+			\begin{column}{0.56\textwidth}
+				\centering
+				\begin{tikzpicture}[node distance=0.45cm and 0.5cm]
+					\node[layerbox, text width=2.5cm] (app) {\textbf{HeatSim.App}\\ \scriptsize WPF / XAML\\ \texttt{SimulationViewModel}};
+					\node[layerbox, text width=2.5cm, right=0.4cm of app] (cli) {\textbf{HeatSim.Cli}\\ \scriptsize Console App\\ \texttt{Program.cs}};
+					
+					\node[layerbox, text width=5.4cm, below=0.55cm of $(app.south)!0.5!(cli.south)$] (infra) {\textbf{HeatSim.Infrastructure}\\ \scriptsize Lưu trữ, đọc/ghi cấu hình \& xuất kết quả (\texttt{SimulationFiles.cs})};
+					
+					\node[corebox, text width=5.4cm, below=0.55cm of infra] (core) {\textbf{HeatSim.Core} (Nghiệp vụ thuần túy)\\ \scriptsize \texttt{Geometry.cs} | \texttt{Physics.cs} | \texttt{Presets.cs} | \texttt{SimulationRun.cs}};
+					
+					\node[layerbox, fill=green!8, draw=green!50!black, text width=5.4cm, below=0.45cm of core] (tests) {\textbf{tests/} ($\ge 20$ Unit \& Integration Tests)};
+					
+					\draw[arrow] (app.south) -- (infra.north -| app.south);
+					\draw[arrow] (cli.south) -- (infra.north -| cli.south);
+					\draw[arrow] (infra.south) -- (core.north);
+					\draw[arrow, dashed] (tests.north) -- (core.south);
+				\end{tikzpicture}
+			\end{column}
+			
+			\begin{column}{0.42\textwidth}
+				\begin{block}{Nguyên tắc phụ thuộc 1 chiều}
+					\begin{itemize}
+						\item Tầng ngoài phụ thuộc vào \texttt{HeatSim.Core}.
+						\item \texttt{Core} độc lập hoàn toàn với UI và File I/O.
+					\end{itemize}
+				\end{block}
+				\vspace{0.2cm}
+				\begin{alertblock}{Ghép nối 2 thành viên qua Interface}
+					\begin{itemize}
+						\item \textbf{TV1 (Core Physics):} Lưới, Vật lý, Điều kiện biên (\texttt{IBoundaryCondition}), \texttt{HeatSolver}.
+						\item \textbf{TV2 (Orchestration \& UI):} Vòng đời \texttt{SimulationRun}, File I/O, WPF ViewModel \& Heatmap.
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 3: MO HINH THUC THE & QUY TAC KIEM TRA
+	% ==============================================================================
+	\begin{frame}{2. Mô Hình Thực Thể \& Quy Tắc Kiểm Tra Sớm}
+		\subtitle{Thời lượng: 1.5 phút | Trình bày: Thành viên 1}
+		\begin{columns}[T]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{Phân nhóm thực thể trong \texttt{Core} ($\ge 15$ lớp)}
+					\begin{itemize}
+						\item \textbf{Hình học \& Lưới:} \texttt{GridDomain}, \texttt{GridBuilder}, \texttt{InteriorFace}, \texttt{BoundaryFace}.
+						\item \textbf{Vật lý \& Biên:} \texttt{Material}, \texttt{Heater}, \texttt{IBoundaryCondition} (và 3 lớp cài đặt).
+						\item \textbf{Cấu hình \& Trạng thái:} \texttt{SimulationConfig}, \texttt{InitialCondition}, \texttt{TemperatureGrid}, \texttt{Probe}.
+					\end{itemize}
+				\end{block}
+				\vspace{0.15cm}
+				\begin{block}{Guard \& Validation ($\ge 8$ quy tắc)}
+					\begin{itemize}
+						\item \texttt{Guard.Finite()}, \texttt{Guard.Positive()}: Chặn \texttt{NaN}, $\infty$, kích thước hoặc thông số vật lý $\le 0$.
+						\item \texttt{Validate()} / \texttt{ValidateAndBuild()}: Kiểm tra toàn vẹn trước khi dựng object.
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.50\textwidth}
+				\textbf{Tối ưu hiệu năng \& ổn định số trong \texttt{HeatSolver}:}
+				\vspace{0.1cm}
+				\begin{lstlisting}
+					public sealed class HeatSolver {
+						public double Capacity { get; }
+						public double StableDt { get; }
+						
+						public HeatSolver(GridDomain domain, 
+						Material material, BoundarySet boundaries) {
+							// 1. Validate inputs & tinh nhiet dung Capacity
+							// 2. Tinh nguong on dinh thoi gian StableDt
+							//    ngay trong constructor (khong tinh lai 
+							//    moi buoc Step!)
+						}
+						
+						public TemperatureGrid Step(
+						TemperatureGrid old, Heater heater, double dt) {
+							// Kiem tra dt <= StableDt
+							// Tinh thong luong mat trong & mat bien
+							// Don phan du lam tron Heater vao o cuoi
+						}
+					}
+				\end{lstlisting}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 4: LUONG CHAY & VONG DOI MO PHONG
+	% ==============================================================================
+	\begin{frame}{3. Luồng Chạy \& Vòng Đời Mô Phỏng}
+		\subtitle{Thời lượng: 1.5 phút | Trình bày: Thành viên 2}
+		\vspace{0.2cm}
+		\centering
+		\begin{tikzpicture}[node distance=0.6cm]
+			\node[flownode] (n1) {\textbf{1. Cấu hình}\\ \texttt{SimulationConfig}\\ \texttt{ValidateAndBuild()}\\ \texttt{Freeze()}};
+			\node[flownode, right=of n1] (n2) {\textbf{2. Dựng lưới}\\ \texttt{GridBuilder.Build()}\\ Sinh \texttt{InteriorFaces} \& \texttt{BoundaryFaces}};
+			\node[flownode, right=of n2] (n3) {\textbf{3. Khởi tạo Solver}\\ \texttt{new HeatSolver(...)}\\ Tính sẵn \texttt{Capacity} \& \texttt{StableDt}};
+			\node[flownode, draw=ThermalOrange, fill=ThermalOrange!10, right=of n3] (n4) {\textbf{4. Vòng lặp chạy}\\ \texttt{SimulationRun.Step()}\\ Lưu snapshot \& cập nhật \texttt{Probe}};
+			\node[flownode, right=of n4] (n5) {\textbf{5. Kết quả}\\ \texttt{GetResult()}\\ Xuất file CSV/JSON (\texttt{SimulationFiles})};
+			
+			\draw[arrow] (n1) -- (n2);
+			\draw[arrow] (n2) -- (n3);
+			\draw[arrow] (n3) -- (n4);
+			\draw[arrow] (n4) -- (n5);
+			\draw[arrow] (n4.north) to[out=130, in=50, looseness=1.4] node[above, font=\scriptsize\bfseries, text=ThermalOrange] {Lặp đến $T_{end}$ / \texttt{MoveHeater()}} (n4.north);
+		\end{tikzpicture}
+		
+		\vspace{0.4cm}
+		\begin{columns}[T]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{Cơ chế truyền tham số nhất quán}
+					\begin{itemize}
+						\item \textbf{Qua Constructor:} Phụ thuộc cố định suốt vòng đời (\texttt{GridDomain}, \texttt{Material}, \texttt{Boundaries}).
+						\item \textbf{Qua Method \texttt{Step()}:} Trạng thái biến thiên theo từng bước (\texttt{oldGrid}, \texttt{heater}, \texttt{dt}).
+					\end{itemize}
+				\end{block}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\begin{block}{Bảo toàn năng lượng \& Độ chính xác}
+					\begin{itemize}
+						\item Công suất nguồn nhiệt \texttt{Heater} phân bổ đều lên các ô phủ.
+						\item Phần dư làm tròn số thực được dồn vào ô cuối cùng để bảo toàn tổng công suất.
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 5: NGUYEN LY OOP & SOLID TRONG CODE
+	% ==============================================================================
+	\begin{frame}{4. Áp Dụng Nguyên Lý OOP \& SOLID Trong Code}
+		\subtitle{Thời lượng: 2.0 phút | Trình bày: Thành viên 1 \& Thành viên 2}
+		\begin{columns}[T]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{1. Đóng gói \& Tính bất biến (Encapsulation)}
+					\begin{itemize}
+						\item Các thực thể dữ liệu dùng \texttt{sealed record} (\texttt{Material}, \texttt{Heater}, \texttt{Probe}, \texttt{HeaterCommand}).
+						\item \texttt{SimulationConfig}: dùng \texttt{init} + \texttt{Freeze()} sao chép độc lập trước khi khóa.
+						\item \texttt{TemperatureGrid}: giữ \texttt{private readonly double[] values}; hàm \texttt{ToArray()} trả về \texttt{(double[])values.Clone()} chống sửa lén mảng nội bộ.
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				\begin{block}{2. Single Responsibility (SRP) \& Tách lớp}
+					\begin{itemize}
+						\item \textbf{\texttt{HeatSolver}:} Chỉ làm toán vật lý cho 1 bước truyền nhiệt (\texttt{Step}). Không biết thời gian chạy, không giữ lịch sử.
+						\item \textbf{\texttt{SimulationRun}:} Điều phối vòng đời (\texttt{Start}, \texttt{Pause}, \texttt{Step}, \texttt{MoveHeater}, \texttt{GetResult}) và quản lý snapshot.
+					\end{itemize}
+				\end{block}
+				\vspace{0.15cm}
+				\begin{alertblock}{3. Interface tinh gọn \& Đa hình}
+					\begin{itemize}
+						\item \texttt{IBoundaryCondition} chỉ khai báo đúng hợp đồng vật lý cần thiết, cho phép thay thế linh hoạt mọi điều kiện biên (LSP / DIP).
+					\end{itemize}
+				\end{alertblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 6: DESIGN PATTERNS — STRATEGY & BUILDER/FACTORY
+	% ==============================================================================
+	\begin{frame}{5. Design Patterns: Strategy \& Builder/Factory}
+		\subtitle{Thời lượng: 1.5 phút | Trình bày: Thành viên 1}
+		\begin{columns}[T]
+			\begin{column}{0.56\textwidth}
+				\textbf{1. Strategy Pattern (Xử lý điều kiện biên):}
+				\vspace{0.15cm}
+				\begin{tikzpicture}[node distance=0.55cm and 0.25cm]
+					\node[umlbox, text width=3.1cm] (ctx) {\textbf{HeatSolver} (Context)\\ \hrule \vspace{2pt} \texttt{- boundaries}\\ \texttt{+ Step(...)}};
+					\node[umlbox, text width=3.8cm, right=0.5cm of ctx] (strat) {\textit{«interface»}\\ \textbf{IBoundaryCondition}\\ \hrule \vspace{2pt} \texttt{+ TargetTemperature}\\ \texttt{+ Conductance(k, area, d)}\\ \texttt{+ Validate()}};
+					
+					\node[umlbox, text width=2.2cm, below=0.65cm of strat, xshift=-2.3cm] (c1) {\textbf{Insulated}\\ \texttt{Conductance=0}};
+					\node[umlbox, text width=2.3cm, right=0.15cm of c1] (c2) {\textbf{FixedTemp}\\ \texttt{Dirichlet BC}};
+					\node[umlbox, text width=2.3cm, right=0.15cm of c2] (c3) {\textbf{Convection}\\ \texttt{Robin BC ($h$)}};
+					
+					\draw[arrow] (ctx.east) -- (strat.west);
+					\draw[arrow, dashed] (c1.north) -- ++(0,0.3) -| (strat.south);
+					\draw[arrow, dashed] (c2.north) -- (strat.south);
+					\draw[arrow, dashed] (c3.north) -- ++(0,0.3) -| (strat.south);
+				\end{tikzpicture}
+			\end{column}
+			
+			\begin{column}{0.42\textwidth}
+				\begin{block}{2. Builder / Factory-style Creation}
+					\begin{itemize}
+						\item \textbf{Vấn đề:} Khởi tạo lưới 2D và cấu hình mô phỏng đòi hỏi tính toán chỉ số mặt kề và kiểm tra nhiều ràng buộc.
+						\item \textbf{Giải pháp:} Tách quy trình khởi tạo ra khỏi đối tượng sử dụng qua:
+						\begin{itemize}
+							\item \texttt{GridBuilder.Build(...)}
+							\item \texttt{SimulationConfig.ValidateAndBuild()}
+							\item \texttt{Freeze()}
+						\end{itemize}
+						\item \textbf{Lợi ích:} Đảm bảo mọi thực thể đưa vào \texttt{HeatSolver} luôn ở trạng thái hợp lệ 100\%.
+					\end{itemize}
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 7: MEDIATOR/FACADE & KHA NANG MO RONG TREN CODE
+	% ==============================================================================
+	\begin{frame}{6. Mediator/Facade Điều Phối \& Khả Năng Mở Rộng}
+		\subtitle{Thời lượng: 1.5 phút | Trình bày: Thành viên 2}
+		\begin{columns}[T]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{3. Mediator / Facade-style Coordinator}
+					\begin{itemize}
+						\item \textbf{\texttt{SimulationRun} (tầng Core):} Đóng vai trò Facade/Mediator điều phối đồng bộ \texttt{HeatSolver}, \texttt{TemperatureGrid}, đồng hồ mô phỏng, lệnh di chuyển \texttt{Heater} và danh sách \texttt{Probe}.
+						\item \textbf{\texttt{SimulationViewModel} (tầng App):} Điều phối giữa \texttt{SimulationRun}, biểu đồ \texttt{ProbeChart} và bản đồ nhiệt \texttt{HeatmapView}.
+						\item Tầng gọi (\texttt{Cli} / \texttt{App}) chỉ tương tác qua API bậc cao, không tự lắp ghép logic vật lý.
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				\begin{alertblock}{Kịch bản mở rộng trực tiếp (Open/Closed Principle)}
+					\textbf{Bài toán:} Thêm điều kiện biên bức xạ nhiệt (\texttt{RadiationBoundary}) hoặc nguồn nhiệt mới.
+					\begin{enumerate}
+						\item Tạo \texttt{sealed record RadiationBoundary : IBoundaryCondition}.
+						\item Cài đặt \texttt{Conductance()} và \texttt{Validate()}.
+						\item Đăng ký vào \texttt{Presets.cs} / cấu hình.
+					\end{enumerate}
+					$\Rightarrow$ \textbf{Không sửa một dòng nào} trong vòng lặp giải của \texttt{HeatSolver}!
+				\end{alertblock}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 8: KIEM THU, DONG GOI & DOI CHIEU RUBRIC
+	% ==============================================================================
+	\begin{frame}{7. Kiểm Thử, Đóng Gói \& Đối Chiếu Rubric}
+		\subtitle{Thời lượng: 1.0 phút | Trình bày: Thành viên 2}
+		\begin{table}
+			\centering
+			\scriptsize
+			\begin{tabular}{p{3.0cm} p{5.2cm} p{4.2cm}}
+				\toprule
+				\textbf{Tiêu chí Rubric (10đ)} & \textbf{Minh chứng cài đặt trong HeatSim} & \textbf{Phân công \& Trạng thái} \\
+				\midrule
+				\textbf{1. Phân tích \& Code (2đ)} & $\ge 8$ Use Case; $\ge 15$ thực thể; $\ge 8$ quy tắc nghiệp vụ (\texttt{Guard}, \texttt{Validate}); tách bạch UI \& Core. & Chia đều 2 TV; khớp 100\% code thực tế. \\
+				\midrule
+				\textbf{2. Thiết kế \& Code (2đ)} & UML Class Diagram $\ge 16$ lớp; $\ge 4$ Sequence/Activity Diagrams; kiến trúc 4 tầng rõ ràng. & Mỗi TV 2 sơ đồ; khớp namespace \& thư mục. \\
+				\midrule
+				\textbf{3. Design Pattern (2đ)} & Strategy (\texttt{IBoundaryCondition}), Builder/Factory (\texttt{GridBuilder}), Mediator/Facade (\texttt{SimulationRun}). & Chỉ rõ vai trò lớp \& mở rộng trực tiếp. \\
+				\midrule
+				\textbf{4. Nguyên lý OOP (2đ)} & Đóng gói (\texttt{Clone}, \texttt{Freeze}), Đa hình, SRP, giao tiếp liên phân hệ qua Interface. & Thống nhất coding convention toàn solution. \\
+				\midrule
+				\textbf{5. Đóng gói \& Git (2đ)} & $\ge 20$ Unit/Integration Tests; đường dẫn tương đối chạy đa máy; \texttt{try-catch} chuẩn; $\ge 20$ commits theo nhánh. & Đầy đủ \texttt{README.md}, file mẫu \& kịch bản demo. \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	% ==============================================================================
+	% SLIDE 9: CHUYEN TIEP DEMO TRUC TIEP & HUONG PHAT TRIEN
+	% ==============================================================================
+	\begin{frame}{8. Demo Trực Tiếp \& Hướng Phát Triển}
+		\subtitle{Thời lượng: 1.0 phút thuyết trình + 4–5 phút Demo \& Vấn đáp}
+		\begin{columns}[T]
+			\begin{column}{0.48\textwidth}
+				\begin{block}{Kịch bản Demo trực tiếp (4–5 phút)}
+					\begin{enumerate}
+						\item \textbf{Chạy \texttt{HeatSim.App} (WPF):} Nạp preset, quan sát trường nhiệt \texttt{HeatmapView}, biểu đồ \texttt{ProbeChart}, tương tác \texttt{MoveHeater} thời gian thực.
+						\item \textbf{Chạy \texttt{HeatSim.Cli} \& \texttt{dotnet test}:} Chạy mô phỏng batch, xuất file kết quả và kiểm chứng toàn bộ bộ test tự động.
+						\item \textbf{Mở code trực tiếp:} Đối chiếu UML và thử nghiệm mở rộng điều kiện biên mới.
+					\end{enumerate}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				\begin{block}{Hướng cải tiến tiếp theo}
+					\begin{itemize}
+						\item Bổ sung phương pháp giải ẩn (Implicit / Crank-Nicolson) để nới lỏng giới hạn bước thời gian \texttt{StableDt}.
+						\item Hỗ trợ vật liệu không đồng nhất (vùng vật liệu đa lớp trên cùng tấm 2D).
+						\item Song song hóa tính toán thông lượng trên lưới kích thước lớn bằng \texttt{Parallel.For}.
+					\end{itemize}
+				\end{block}
+				\vspace{0.2cm}
+				\centering
+				\textbf{\large\color{NavyPrimary} Cảm ơn Thầy/Cô đã lắng nghe!}\\
+				\small\textit{Nhóm xin phép chuyển sang phần Demo \& Trả lời câu hỏi.}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+\end{document}

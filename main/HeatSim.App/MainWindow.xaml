@@ -1,0 +1,116 @@
+<Window x:Class="HeatSim.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HeatSim.App"
+        Title="HeatSim • Mô phỏng dẫn nhiệt 2D" Width="1440" Height="940" MinWidth="1080" MinHeight="720" Background="#EEF3F5" FontFamily="Segoe UI" FontSize="13" Closing="WindowClosing">
+  <DockPanel Margin="14">
+    <Border DockPanel.Dock="Top" Background="#123E4A" CornerRadius="8" Padding="18,12" Margin="0,0,0,10">
+      <DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#B6D9DC" VerticalAlignment="Center" Text="OOP / THỂ TÍCH HỮU HẠN / SI"/><StackPanel><TextBlock Text="HeatSim  /  Phòng thí nghiệm dẫn nhiệt 2D" FontSize="23" FontWeight="SemiBold" Foreground="White"/><TextBlock Foreground="#D5E7E9" Text="Tạo miền → chạy → tạm dừng → di chuyển nguồn → lưu và so sánh"/></StackPanel></DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#DDE9EC" Padding="10,7" Margin="0,8,0,0" CornerRadius="4"><TextBlock Text="{Binding Message}" Foreground="#153F4A"/></Border>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Mở cấu hình JSON" Click="OpenConfigClick"/><Button Content="Lưu cấu hình" Click="SaveConfigClick"/>
+      <Button Content="Mở kết quả" Click="OpenResultClick"/><Button Content="Lưu kết quả" Click="SaveResultClick"/>
+      <Button Content="Xuất CSV" Click="ExportClick"/><Button Content="Ghim lần chạy A" Click="PinAClick"/><Button Content="Ghim lần chạy B" Click="PinBClick"/>
+    </WrapPanel>
+    <TabControl x:Name="WorkspaceTabs" Background="White" Padding="8">
+      <TabItem Header="  Thí nghiệm  ">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="355"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <DockPanel Grid.Column="0">
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Text="THIẾT LẬP THÍ NGHIỆM" FontWeight="Bold" Foreground="#126C78" Margin="0,4"/>
+              <ComboBox ItemsSource="{Binding PresetNames}" SelectedIndex="{Binding PresetIndex}" IsEnabled="{Binding CanEdit}"/>
+              <WrapPanel><Button Content="Nạp preset" Click="PresetClick" IsEnabled="{Binding CanEdit}"/><Button Content="Tạo / áp dụng" Click="CreateClick" IsEnabled="{Binding CanEdit}" Background="#126C78" Foreground="White"/></WrapPanel>
+              <TextBlock Text="Tên thí nghiệm"/><TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEdit}"/>
+            </StackPanel>
+            <TabControl>
+              <TabItem Header="Miền"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="6" IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Đỉnh đa giác (m), mỗi dòng x;y. Cạnh i nối đỉnh i với đỉnh kế tiếp, chỉ số bắt đầu 0."/>
+                <TextBox x:Name="VerticesInput" Text="{Binding Vertices, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="135" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+                <WrapPanel><Button Content="Đồng bộ các cạnh" Click="SyncEdgesClick"/><Button Content="Xóa đỉnh soạn thảo" Click="ClearVerticesClick"/></WrapPanel>
+                <TextBlock Text="Thao tác trên bản đồ (tọa độ theo khung miền hiện tại)"/>
+                <ComboBox x:Name="CanvasModeInput" SelectedIndex="{Binding CanvasMode}"><ComboBoxItem Content="Xem nhiệt độ ô"/><ComboBoxItem Content="Đặt nguồn khi đã tạm dừng"/><ComboBoxItem Content="Thêm đỉnh vào bản soạn"/><ComboBoxItem Content="Di chuyển đỉnh gần nhất"/></ComboBox>
+                <TextBlock Text="Nx — số ô theo x"/><TextBox Text="{Binding Nx, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Ny — số ô theo y"/><TextBox Text="{Binding Ny, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Điểm đo cố định: tên;x;y (m), mỗi dòng một điểm"/><TextBox Text="{Binding Probes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="75"/>
+                <CheckBox Content="Hiện lưới (khi mỗi chiều ≤ 100 ô)" IsChecked="{Binding ShowGrid}" Click="GridClick"/>
+                <TextBlock Margin="0,10" Foreground="#596F78" Text="Đường viền trắng/đen là đa giác gốc. Các ô màu là miền bậc thang. Đỉnh đang soạn hiện màu tím sau khi bấm trên bản đồ."/>
+              </StackPanel></ScrollViewer></TabItem>
+              <TabItem Header="Vật lý"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="6" IsEnabled="{Binding CanEdit}">
+                <TextBlock FontWeight="Bold" Text="Vật liệu đồng nhất, đẳng hướng"/>
+                <TextBlock Text="k (W/m/K)"/><TextBox Text="{Binding K, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="ρ (kg/m³)"/><TextBox Text="{Binding Rho, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="cp (J/kg/K)"/><TextBox Text="{Binding Cp, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Bề dày (m)"/><TextBox Text="{Binding Thickness, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Thông số nhôm mặc định chỉ là dữ liệu minh họa." Foreground="#805B20"/>
+                <TextBlock Margin="0,12,0,0" FontWeight="Bold" Text="Điều kiện đầu"/>
+                <ComboBox SelectedIndex="{Binding InitialKindIndex}"><ComboBoxItem Content="Đồng đều"/><ComboBoxItem Content="Vùng tròn nóng / lạnh"/><ComboBoxItem Content="Hàm sin kiểm chứng"/></ComboBox>
+                <TextBlock Text="Nhiệt độ nền (°C)"/><TextBox Text="{Binding Background, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Biên độ so với nền (°C), âm để làm lạnh"/><TextBox Text="{Binding Amplitude, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Tâm vùng ban đầu x (m)"/><TextBox Text="{Binding InitialX, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Tâm vùng ban đầu y (m)"/><TextBox Text="{Binding InitialY, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Bán kính vùng ban đầu (m)"/><TextBox Text="{Binding InitialRadius, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Margin="0,10" Foreground="#805B20" Text="Giả thiết: bỏ qua trao đổi nhiệt qua hai mặt lớn của tấm. Chỉ các cạnh ngoài trao đổi nhiệt với môi trường."/>
+              </StackPanel></ScrollViewer></TabItem>
+              <TabItem Header="Biên"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="6" IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Áp dụng riêng cho từng cạnh. T là nhiệt độ cố định hoặc nhiệt độ môi trường. Sửa biên cần tạo lại lần chạy." Margin="0,0,0,8"/>
+                <ItemsControl ItemsSource="{Binding Boundaries}"><ItemsControl.ItemTemplate><DataTemplate>
+                  <GroupBox Header="{Binding Segment, StringFormat=Cạnh {0}}"><StackPanel>
+                    <ComboBox SelectedIndex="{Binding Kind}"><ComboBoxItem Content="Cách nhiệt"/><ComboBoxItem Content="Nhiệt độ cố định"/><ComboBoxItem Content="Đối lưu"/></ComboBox>
+                    <TextBlock Text="T biên / môi trường (°C)"/><TextBox Text="{Binding Temperature, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="h (W/m²/K), chỉ dùng với đối lưu"/><TextBox Text="{Binding H, UpdateSourceTrigger=PropertyChanged}"/>
+                  </StackPanel></GroupBox>
+                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              </StackPanel></ScrollViewer></TabItem>
+              <TabItem Header="Nguồn"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="6" IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Công suất là nhiệt thực sự truyền vào tấm, được chia đều cho các tâm ô nằm trong hình tròn."/>
+                <TextBlock Text="Tâm nguồn x (m)"/><TextBox x:Name="HeaterXInput" Text="{Binding HeaterX, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Tâm nguồn y (m)"/><TextBox Text="{Binding HeaterY, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Bán kính (m)"/><TextBox Text="{Binding HeaterRadius, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Công suất (W)"/><TextBox Text="{Binding HeaterPower, UpdateSourceTrigger=PropertyChanged}"/>
+                <CheckBox Content="Bật nguồn" IsChecked="{Binding HeaterEnabled}" Margin="0,6"/>
+                <Button x:Name="ApplyHeaterButton" Content="Ghi lệnh nguồn tại thời gian hiện tại" Click="HeaterClick"/>
+                <TextBlock Foreground="#596F78" Text="Lệnh được ghi khi đã tạm dừng và tác động từ bước kế tiếp. Các thông số khác chỉ thay đổi khi tạo lại lần chạy." Margin="0,6"/>
+                <TextBlock Text="Lịch nguồn của cấu hình đang soạn" FontWeight="Bold" Margin="0,14,0,4"/><TextBlock Text="{Binding ScheduleText}"/>
+                <Button Content="Xóa lịch trong cấu hình soạn" Click="ClearScheduleClick"/>
+              </StackPanel></ScrollViewer></TabItem>
+              <TabItem Header="Bộ giải"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="6" IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Thời gian kết thúc (s)"/><TextBox Text="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Khoảng snapshot (s)"/><TextBox Text="{Binding SnapshotInterval, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Hệ số an toàn dt tự động (0, 1]"/><TextBox Text="{Binding Safety, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="dt nhập tay (s), để trống để tự chọn"/><TextBox Text="{Binding ManualDt, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Giới hạn số ô bao"/><TextBox Text="{Binding MaxCells, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Giới hạn số bước"/><TextBox Text="{Binding MaxSteps, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Giới hạn snapshot"/><TextBox Text="{Binding MaxSnapshots, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Bộ nhớ lịch sử (MiB)"/><TextBox Text="{Binding HistoryMiB, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Chu kỳ hiển thị (ms thực)"/><TextBox Text="{Binding DisplayMilliseconds, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Số bước vật lý tối đa mỗi khung"/><TextBox Text="{Binding StepsPerFrame, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Foreground="#596F78" Text="Tốc độ hiển thị chỉ điều tiết thời gian thực. dt vật lý do ổn định và các mốc sự kiện quyết định. Lịch sử giữ t=0 và các mẫu mới nhất khi đầy."/>
+              </StackPanel></ScrollViewer></TabItem>
+            </TabControl>
+          </DockPanel>
+          <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="170"/></Grid.RowDefinitions>
+            <WrapPanel><Button x:Name="StartButton" Content="▶ Bắt đầu / tiếp tục" Click="StartClick" IsEnabled="{Binding CanEdit}" Background="#126C78" Foreground="White"/><Button x:Name="PauseButton" Content="Ⅱ Tạm dừng" Click="PauseClick"/><Button x:Name="StepButton" Content="Tiến một bước" Click="StepClick" IsEnabled="{Binding CanEdit}"/><Button x:Name="ResetButton" Content="Reset" Click="ResetClick"/></WrapPanel>
+            <TextBlock Grid.Row="1" Text="{Binding StatusText}" Margin="6,7" Foreground="#345760"/>
+            <Border Grid.Row="2" Background="#E5F1EF" Padding="10" Margin="0,0,0,5" CornerRadius="4"><TextBlock Text="{Binding StatisticsText}" FontWeight="SemiBold"/></Border>
+            <local:HeatmapView x:Name="MainHeatmap" Grid.Row="3" MinHeight="180"/>
+            <StackPanel Grid.Row="4" Margin="4,5"><TextBlock Text="Lịch sử snapshot — chọn chỉ số để xem lại khi đã tạm dừng"/><Slider x:Name="HistorySlider" Minimum="0" Maximum="0" IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="HistoryChanged" IsEnabled="{Binding CanEdit}"/></StackPanel>
+            <local:ProbeChart x:Name="Chart" Grid.Row="5"/>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="  So sánh hai lần chạy  ">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <WrapPanel><Button Content="Mở kết quả A" Click="LoadAClick"/><Button Content="Mở kết quả B" Click="LoadBClick"/><TextBlock Text="Thời gian vật lý (s)" VerticalAlignment="Center" Margin="15,0,6,0"/><TextBox x:Name="ComparisonTime" Text="0" Width="90" Margin="3"/><Button Content="So sánh" Click="CompareClick"/></WrapPanel>
+            <TextBlock x:Name="ComparisonInfo" Text="Ghim hai lần chạy từ tab Thí nghiệm hoặc mở hai file kết quả." Margin="8"/>
+            <TextBlock Text="A và B dùng chung thang màu và cùng thời gian vật lý. Nội suy tuyến tính giữa hai snapshot; nguồn và lưới khác nhau vẫn xem được từng bản đồ. Hiệu A−B chỉ có khi miền và lưới tương thích." Margin="8"/>
+          </StackPanel>
+          <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Text="A" FontWeight="Bold" Margin="10"/><TextBlock Grid.Row="0" Grid.Column="1" Text="B" FontWeight="Bold" Margin="10"/>
+            <local:HeatmapView x:Name="LeftHeatmap" Grid.Row="1"/><local:HeatmapView x:Name="RightHeatmap" Grid.Row="1" Grid.Column="1"/>
+            <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="Hiệu nhiệt độ A − B (°C), thang đối xứng quanh 0" FontWeight="Bold" Margin="10"/>
+            <local:HeatmapView x:Name="DifferenceHeatmap" Grid.Row="3" Grid.ColumnSpan="2"/>
+          </Grid>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
