@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5f45337b-03b4-4a32-9f32-baca5e446918" name="Admin@MSI 2026-11-26 02:47:44" runUser="MSI\Admin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T02:47:44.5654349+07:00" queuing="2026-11-26T02:47:44.5654355+07:00" start="2026-11-26T02:47:43.4417871+07:00" finish="2026-11-26T02:47:44.6726471+07:00" />
+  <TestSettings name="default" id="a026797f-87b7-4eea-b3b1-0d64da316d3e">
+    <Deployment runDeploymentRoot="Admin_MSI_2026-11-26_02_47_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2e36b113-b2fa-478b-9bfa-dcd32db2d080" testId="394c4a69-61b3-9381-716e-dd0008e12554" testName="HeatSim.Tests.CoreTests.CoarseGridThatLosesBoundaryOrConnectivityIsRejected" computerName="MSI" duration="00:00:00.0115689" startTime="2026-11-26T02:47:44.4684498+07:00" endTime="2026-11-26T02:47:44.4799970+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e36b113-b2fa-478b-9bfa-dcd32db2d080" />
+    <UnitTestResult executionId="4f412201-4c07-46d2-b43e-4137f3ff44b8" testId="ffd7fedd-4b97-e2fd-dd2b-14f19afbf8e2" testName="HeatSim.Tests.CoreTests.MovingSourceInjectsExactlyPowerTimesDuration" computerName="MSI" duration="00:00:00.0015475" startTime="2026-11-26T02:47:44.5885659+07:00" endTime="2026-11-26T02:47:44.5900127+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f412201-4c07-46d2-b43e-4137f3ff44b8" />
+    <UnitTestResult executionId="236acf78-58e4-41af-be39-099e3b43498a" testId="9af1b361-0a02-939c-b76a-f9656ca7f574" testName="HeatSim.Tests.CoreTests.JsonRoundtripAndCorruptFileValidation" computerName="MSI" duration="00:00:00.1835760" startTime="2026-11-26T02:47:44.2721133+07:00" endTime="2026-11-26T02:47:44.4547252+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="236acf78-58e4-41af-be39-099e3b43498a" />
+    <UnitTestResult executionId="01d7849f-1077-48e2-9c2d-af97307f7684" testId="75600573-1f61-1346-0589-24829cb3cb39" testName="HeatSim.Tests.CoreTests.ConvectionUsesSeriesResistance" computerName="MSI" duration="00:00:00.0051064" startTime="2026-11-26T02:47:44.2036054+07:00" endTime="2026-11-26T02:47:44.2163491+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01d7849f-1077-48e2-9c2d-af97307f7684" />
+    <UnitTestResult executionId="b04f0eb7-2265-4372-be1a-f63a912742d2" testId="a09600e5-edc5-149d-0c43-2e4ef4f52461" testName="HeatSim.Tests.CoreTests.StopAtCommandSnapshotAndFinalTimeIsExact" computerName="MSI" duration="00:00:00.0037762" startTime="2026-11-26T02:47:44.4820745+07:00" endTime="2026-11-26T02:47:44.4857831+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b04f0eb7-2265-4372-be1a-f63a912742d2" />
+    <UnitTestResult executionId="c553c569-07aa-4b81-a313-f9f7035555b4" testId="551e29b1-3c93-e779-ea0a-c7c6a28032a0" testName="HeatSim.Tests.CoreTests.UniformEquilibriumStaysExactlyConstant" computerName="MSI" duration="00:00:00.0017757" startTime="2026-11-26T02:47:44.5299882+07:00" endTime="2026-11-26T02:47:44.5300552+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c553c569-07aa-4b81-a313-f9f7035555b4" />
+    <UnitTestResult executionId="809faef3-ae19-4cba-ae9a-8b73703166e6" testId="6f43221b-fb45-17f0-b1d0-ba6898460d36" testName="HeatSim.Tests.CoreTests.InsulatedPlateConservesEnergy" computerName="MSI" duration="00:00:00.0021443" startTime="2026-11-26T02:47:44.5298091+07:00" endTime="2026-11-26T02:47:44.5298554+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="809faef3-ae19-4cba-ae9a-8b73703166e6" />
+    <UnitTestResult executionId="62dd0172-b71d-40b5-a477-814a5d9a136c" testId="88f29378-dc6f-2e05-7a13-4c3b0a2ca03d" testName="HeatSim.Tests.CoreTests.ComparisonInterpolatesAndRejectsIncompatibleDifference" computerName="MSI" duration="00:00:00.0065861" startTime="2026-11-26T02:47:44.4596834+07:00" endTime="2026-11-26T02:47:44.4661654+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62dd0172-b71d-40b5-a477-814a5d9a136c" />
+    <UnitTestResult executionId="bbda6faf-3bcb-4d02-8c6f-bc763d4a7658" testId="54777534-4672-ca88-c9ca-9e7f46c2dde0" testName="HeatSim.Tests.CoreTests.InvalidAndTooSmallGeometryAndHeatersFail" computerName="MSI" duration="00:00:00.0006926" startTime="2026-11-26T02:47:44.5343451+07:00" endTime="2026-11-26T02:47:44.5349166+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbda6faf-3bcb-4d02-8c6f-bc763d4a7658" />
+    <UnitTestResult executionId="5ad6d93b-2689-4d70-afb5-2d7caa57d81d" testId="24c587e5-0815-0a8c-16f0-c73b6ddf0017" testName="HeatSim.Tests.CoreTests.EqualTimeCommandsHaveStableInsertionOrderAndReplay" computerName="MSI" duration="00:00:00.0045906" startTime="2026-11-26T02:47:44.4549299+07:00" endTime="2026-11-26T02:47:44.4594345+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ad6d93b-2689-4d70-afb5-2d7caa57d81d" />
+    <UnitTestResult executionId="2936164b-46c9-4050-9f7e-895149d5cdd1" testId="9569f315-4b90-a344-3218-0db872180635" testName="HeatSim.Tests.CoreTests.SnapshotsConfigsAndRunsAreIndependent" computerName="MSI" duration="00:00:00.0020326" startTime="2026-11-26T02:47:44.4662932+07:00" endTime="2026-11-26T02:47:44.4683056+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2936164b-46c9-4050-9f7e-895149d5cdd1" />
+    <UnitTestResult executionId="ffb9c278-920d-4979-b213-45bcf9b4aeb9" testId="3de0f3bb-f89c-325f-d33a-259611da45f2" testName="HeatSim.Tests.CoreTests.HistoryHasBoundedStorageAndKeepsEndpoints" computerName="MSI" duration="00:00:00.0010353" startTime="2026-11-26T02:47:44.5292896+07:00" endTime="2026-11-26T02:47:44.5293469+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ffb9c278-920d-4979-b213-45bcf9b4aeb9" />
+    <UnitTestResult executionId="e81ffb13-458f-445a-9078-041a6e740726" testId="55827705-e987-97cb-491b-8b9893b46c7d" testName="HeatSim.Tests.CoreTests.ConcaveCircleCrossingNotchIsRejected" computerName="MSI" duration="00:00:00.0545985" startTime="2026-11-26T02:47:44.2305385+07:00" endTime="2026-11-26T02:47:44.2710277+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e81ffb13-458f-445a-9078-041a6e740726" />
+    <UnitTestResult executionId="be1d4ec9-2ea0-410e-b6b4-9fde8c05cea5" testId="6f898526-223c-17ae-babe-6d302b32ed20" testName="HeatSim.Tests.CoreTests.MalformedResultTemperaturesAndStatisticsAreRejected" computerName="MSI" duration="00:00:00.0533115" startTime="2026-11-26T02:47:44.5352580+07:00" endTime="2026-11-26T02:47:44.5883525+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be1d4ec9-2ea0-410e-b6b4-9fde8c05cea5" />
+    <UnitTestResult executionId="cb12fb13-a55a-4b7a-ae7a-08d17dfe2ba7" testId="e6d378d8-c929-d1a2-8d42-97f5fc58f0a5" testName="HeatSim.Tests.CoreTests.SineRefinementDecreasesError" computerName="MSI" duration="00:00:00.0383326" startTime="2026-11-26T02:47:44.5302329+07:00" endTime="2026-11-26T02:47:44.5302875+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb12fb13-a55a-4b7a-ae7a-08d17dfe2ba7" />
+    <UnitTestResult executionId="147739a0-1507-4649-8017-fe65e18fe266" testId="d9e27604-36b0-78a6-58fc-2534434cadea" testName="HeatSim.Tests.CoreTests.FixedBoundaryCornersRestrictDt" computerName="MSI" duration="00:00:00.0017604" startTime="2026-11-26T02:47:44.4803696+07:00" endTime="2026-11-26T02:47:44.4818857+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="147739a0-1507-4649-8017-fe65e18fe266" />
+    <UnitTestResult executionId="971bbacd-3029-46f9-a57c-55cc5213a3de" testId="eabeeee5-b5e8-460f-7e1b-e18309673e30" testName="HeatSim.Tests.CoreTests.FailedStepPublishesNeitherPartialGridNorTime" computerName="MSI" duration="00:00:00.0033152" startTime="2026-11-26T02:47:44.5304100+07:00" endTime="2026-11-26T02:47:44.5331910+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="971bbacd-3029-46f9-a57c-55cc5213a3de" />
+    <UnitTestResult executionId="c9121ac9-9cdb-4a83-89e7-52a00ddbda25" testId="46066dd1-2525-ec60-9f2a-bab3020c8ab9" testName="HeatSim.Tests.CoreTests.RunningRunRejectsSourceEditsAndCancelledLoopPauses" computerName="MSI" duration="00:00:00.0008822" startTime="2026-11-26T02:47:44.5335114+07:00" endTime="2026-11-26T02:47:44.5341163+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9121ac9-9cdb-4a83-89e7-52a00ddbda25" />
+    <UnitTestResult executionId="45e1bd4a-d6a8-4b7e-aba1-21adf53014f2" testId="e04d007e-696f-9913-5816-2685466d44e7" testName="HeatSim.Tests.CoreTests.ResourceLimitsFailWithActionableErrors" computerName="MSI" duration="00:00:00.0015307" startTime="2026-11-26T02:47:44.5926882+07:00" endTime="2026-11-26T02:47:44.5927494+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45e1bd4a-d6a8-4b7e-aba1-21adf53014f2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="HeatSim.Tests.CoreTests.CoarseGridThatLosesBoundaryOrConnectivityIsRejected" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="394c4a69-61b3-9381-716e-dd0008e12554">
+      <Execution id="2e36b113-b2fa-478b-9bfa-dcd32db2d080" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="CoarseGridThatLosesBoundaryOrConnectivityIsRejected" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.ComparisonInterpolatesAndRejectsIncompatibleDifference" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="88f29378-dc6f-2e05-7a13-4c3b0a2ca03d">
+      <Execution id="62dd0172-b71d-40b5-a477-814a5d9a136c" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="ComparisonInterpolatesAndRejectsIncompatibleDifference" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.ConcaveCircleCrossingNotchIsRejected" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="55827705-e987-97cb-491b-8b9893b46c7d">
+      <Execution id="e81ffb13-458f-445a-9078-041a6e740726" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="ConcaveCircleCrossingNotchIsRejected" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.FixedBoundaryCornersRestrictDt" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="d9e27604-36b0-78a6-58fc-2534434cadea">
+      <Execution id="147739a0-1507-4649-8017-fe65e18fe266" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="FixedBoundaryCornersRestrictDt" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.MovingSourceInjectsExactlyPowerTimesDuration" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="ffd7fedd-4b97-e2fd-dd2b-14f19afbf8e2">
+      <Execution id="4f412201-4c07-46d2-b43e-4137f3ff44b8" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="MovingSourceInjectsExactlyPowerTimesDuration" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.FailedStepPublishesNeitherPartialGridNorTime" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="eabeeee5-b5e8-460f-7e1b-e18309673e30">
+      <Execution id="971bbacd-3029-46f9-a57c-55cc5213a3de" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="FailedStepPublishesNeitherPartialGridNorTime" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.StopAtCommandSnapshotAndFinalTimeIsExact" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="a09600e5-edc5-149d-0c43-2e4ef4f52461">
+      <Execution id="b04f0eb7-2265-4372-be1a-f63a912742d2" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="StopAtCommandSnapshotAndFinalTimeIsExact" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.HistoryHasBoundedStorageAndKeepsEndpoints" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="3de0f3bb-f89c-325f-d33a-259611da45f2">
+      <Execution id="ffb9c278-920d-4979-b213-45bcf9b4aeb9" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="HistoryHasBoundedStorageAndKeepsEndpoints" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.SnapshotsConfigsAndRunsAreIndependent" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="9569f315-4b90-a344-3218-0db872180635">
+      <Execution id="2936164b-46c9-4050-9f7e-895149d5cdd1" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="SnapshotsConfigsAndRunsAreIndependent" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.UniformEquilibriumStaysExactlyConstant" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="551e29b1-3c93-e779-ea0a-c7c6a28032a0">
+      <Execution id="c553c569-07aa-4b81-a313-f9f7035555b4" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="UniformEquilibriumStaysExactlyConstant" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.InvalidAndTooSmallGeometryAndHeatersFail" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="54777534-4672-ca88-c9ca-9e7f46c2dde0">
+      <Execution id="bbda6faf-3bcb-4d02-8c6f-bc763d4a7658" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="InvalidAndTooSmallGeometryAndHeatersFail" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.JsonRoundtripAndCorruptFileValidation" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="9af1b361-0a02-939c-b76a-f9656ca7f574">
+      <Execution id="236acf78-58e4-41af-be39-099e3b43498a" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="JsonRoundtripAndCorruptFileValidation" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.RunningRunRejectsSourceEditsAndCancelledLoopPauses" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="46066dd1-2525-ec60-9f2a-bab3020c8ab9">
+      <Execution id="c9121ac9-9cdb-4a83-89e7-52a00ddbda25" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="RunningRunRejectsSourceEditsAndCancelledLoopPauses" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.InsulatedPlateConservesEnergy" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="6f43221b-fb45-17f0-b1d0-ba6898460d36">
+      <Execution id="809faef3-ae19-4cba-ae9a-8b73703166e6" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="InsulatedPlateConservesEnergy" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.ResourceLimitsFailWithActionableErrors" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="e04d007e-696f-9913-5816-2685466d44e7">
+      <Execution id="45e1bd4a-d6a8-4b7e-aba1-21adf53014f2" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="ResourceLimitsFailWithActionableErrors" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.ConvectionUsesSeriesResistance" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="75600573-1f61-1346-0589-24829cb3cb39">
+      <Execution id="01d7849f-1077-48e2-9c2d-af97307f7684" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="ConvectionUsesSeriesResistance" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.SineRefinementDecreasesError" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="e6d378d8-c929-d1a2-8d42-97f5fc58f0a5">
+      <Execution id="cb12fb13-a55a-4b7a-ae7a-08d17dfe2ba7" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="SineRefinementDecreasesError" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.EqualTimeCommandsHaveStableInsertionOrderAndReplay" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="24c587e5-0815-0a8c-16f0-c73b6ddf0017">
+      <Execution id="5ad6d93b-2689-4d70-afb5-2d7caa57d81d" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="EqualTimeCommandsHaveStableInsertionOrderAndReplay" />
+    </UnitTest>
+    <UnitTest name="HeatSim.Tests.CoreTests.MalformedResultTemperaturesAndStatisticsAreRejected" storage="d:\oop\project\heatsimulation\tests\heatsim.tests\bin\release\net10.0\heatsim.tests.dll" id="6f898526-223c-17ae-babe-6d302b32ed20">
+      <Execution id="be1d4ec9-2ea0-410e-b6b4-9fde8c05cea5" />
+      <TestMethod codeBase="D:\oop\project\heatSimulation\tests\HeatSim.Tests\bin\Release\net10.0\HeatSim.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="HeatSim.Tests.CoreTests" name="MalformedResultTemperaturesAndStatisticsAreRejected" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="394c4a69-61b3-9381-716e-dd0008e12554" executionId="2e36b113-b2fa-478b-9bfa-dcd32db2d080" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ffd7fedd-4b97-e2fd-dd2b-14f19afbf8e2" executionId="4f412201-4c07-46d2-b43e-4137f3ff44b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9af1b361-0a02-939c-b76a-f9656ca7f574" executionId="236acf78-58e4-41af-be39-099e3b43498a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="75600573-1f61-1346-0589-24829cb3cb39" executionId="01d7849f-1077-48e2-9c2d-af97307f7684" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a09600e5-edc5-149d-0c43-2e4ef4f52461" executionId="b04f0eb7-2265-4372-be1a-f63a912742d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="551e29b1-3c93-e779-ea0a-c7c6a28032a0" executionId="c553c569-07aa-4b81-a313-f9f7035555b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f43221b-fb45-17f0-b1d0-ba6898460d36" executionId="809faef3-ae19-4cba-ae9a-8b73703166e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88f29378-dc6f-2e05-7a13-4c3b0a2ca03d" executionId="62dd0172-b71d-40b5-a477-814a5d9a136c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54777534-4672-ca88-c9ca-9e7f46c2dde0" executionId="bbda6faf-3bcb-4d02-8c6f-bc763d4a7658" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24c587e5-0815-0a8c-16f0-c73b6ddf0017" executionId="5ad6d93b-2689-4d70-afb5-2d7caa57d81d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9569f315-4b90-a344-3218-0db872180635" executionId="2936164b-46c9-4050-9f7e-895149d5cdd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3de0f3bb-f89c-325f-d33a-259611da45f2" executionId="ffb9c278-920d-4979-b213-45bcf9b4aeb9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55827705-e987-97cb-491b-8b9893b46c7d" executionId="e81ffb13-458f-445a-9078-041a6e740726" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f898526-223c-17ae-babe-6d302b32ed20" executionId="be1d4ec9-2ea0-410e-b6b4-9fde8c05cea5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6d378d8-c929-d1a2-8d42-97f5fc58f0a5" executionId="cb12fb13-a55a-4b7a-ae7a-08d17dfe2ba7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9e27604-36b0-78a6-58fc-2534434cadea" executionId="147739a0-1507-4649-8017-fe65e18fe266" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eabeeee5-b5e8-460f-7e1b-e18309673e30" executionId="971bbacd-3029-46f9-a57c-55cc5213a3de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="46066dd1-2525-ec60-9f2a-bab3020c8ab9" executionId="c9121ac9-9cdb-4a83-89e7-52a00ddbda25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e04d007e-696f-9913-5816-2685466d44e7" executionId="45e1bd4a-d6a8-4b7e-aba1-21adf53014f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="19" executed="19" passed="19" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.09]   Discovering: HeatSim.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  HeatSim.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    HeatSim.Tests&#xD;
+[xUnit.net 00:00:00.58]   Finished:    HeatSim.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

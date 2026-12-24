@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "config",
+  "config": {
+    "name": "V\u00F9ng n\u00F3ng \u2013 m\u00E9p 20 \u00B0C",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0.1
+      },
+      {
+        "x": 0,
+        "y": 0.1
+      }
+    ],
+    "nx": 40,
+    "ny": 40,
+    "thickness": 0.002,
+    "material": {
+      "name": "Nh\u00F4m minh h\u1ECDa (kh\u00F4ng d\u00F9ng thi\u1EBFt k\u1EBF k\u1EF9 thu\u1EADt)",
+      "k": 205,
+      "rho": 2700,
+      "cp": 900
+    },
+    "boundaries": [
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      }
+    ],
+    "initial": {
+      "kind": "Circle",
+      "background": 20,
+      "amplitude": 80,
+      "center": {
+        "x": 0.05,
+        "y": 0.05
+      },
+      "radius": 0.015
+    },
+    "heater": {
+      "center": {
+        "x": 0.05,
+        "y": 0.05
+      },
+      "radius": 0.012,
+      "power": 10,
+      "enabled": false
+    },
+    "commands": [],
+    "probes": [
+      {
+        "name": "T\u00E2m",
+        "position": {
+          "x": 0.05,
+          "y": 0.05
+        }
+      }
+    ],
+    "endTime": 10,
+    "snapshotInterval": 0.1,
+    "safetyFactor": 0.8,
+    "manualDt": null,
+    "maxCells": 200000,
+    "maxSnapshots": 2000,
+    "maxHistoryBytes": 134217728,
+    "maxSteps": 2000000
+  }
+}

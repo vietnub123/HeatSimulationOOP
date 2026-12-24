@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "kind": "config",
+  "config": {
+    "name": "T\u1EA5m ch\u1EEF L \u2013 ngu\u1ED3n di \u0111\u1ED9ng",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0.04
+      },
+      {
+        "x": 0.04,
+        "y": 0.04
+      },
+      {
+        "x": 0.04,
+        "y": 0.1
+      },
+      {
+        "x": 0,
+        "y": 0.1
+      }
+    ],
+    "nx": 40,
+    "ny": 40,
+    "thickness": 0.002,
+    "material": {
+      "name": "Nh\u00F4m minh h\u1ECDa (kh\u00F4ng d\u00F9ng thi\u1EBFt k\u1EBF k\u1EF9 thu\u1EADt)",
+      "k": 205,
+      "rho": 2700,
+      "cp": 900
+    },
+    "boundaries": [
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "convection",
+        "temperature": 20,
+        "h": 25
+      },
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "fixed",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "convection",
+        "temperature": 20,
+        "h": 10
+      }
+    ],
+    "initial": {
+      "kind": "Uniform",
+      "background": 20,
+      "amplitude": 80,
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "radius": 0.015
+    },
+    "heater": {
+      "center": {
+        "x": 0.025,
+        "y": 0.025
+      },
+      "radius": 0.009,
+      "power": 8,
+      "enabled": true
+    },
+    "commands": [
+      {
+        "time": 2.15,
+        "heater": {
+          "center": {
+            "x": 0.075,
+            "y": 0.02
+          },
+          "radius": 0.009,
+          "power": 8,
+          "enabled": true
+        }
+      },
+      {
+        "time": 4.2,
+        "heater": {
+          "center": {
+            "x": 0.02,
+            "y": 0.075
+          },
+          "radius": 0.009,
+          "power": 8,
+          "enabled": true
+        }
+      },
+      {
+        "time": 7,
+        "heater": {
+          "center": {
+            "x": 0.025,
+            "y": 0.025
+          },
+          "radius": 0.009,
+          "power": 8,
+          "enabled": false
+        }
+      }
+    ],
+    "probes": [
+      {
+        "name": "Nh\u00E1nh ngang",
+        "position": {
+          "x": 0.075,
+          "y": 0.02
+        }
+      },
+      {
+        "name": "Nh\u00E1nh \u0111\u1EE9ng",
+        "position": {
+          "x": 0.02,
+          "y": 0.075
+        }
+      }
+    ],
+    "endTime": 10,
+    "snapshotInterval": 0.1,
+    "safetyFactor": 0.8,
+    "manualDt": null,
+    "maxCells": 200000,
+    "maxSnapshots": 2000,
+    "maxHistoryBytes": 134217728,
+    "maxSteps": 2000000
+  }
+}

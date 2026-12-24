@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "config",
+  "config": {
+    "name": "C\u00E1ch nhi\u1EC7t \u2013 b\u1EADt r\u1ED3i t\u1EAFt ngu\u1ED3n",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0
+      },
+      {
+        "x": 0.1,
+        "y": 0.1
+      },
+      {
+        "x": 0,
+        "y": 0.1
+      }
+    ],
+    "nx": 40,
+    "ny": 40,
+    "thickness": 0.002,
+    "material": {
+      "name": "Nh\u00F4m minh h\u1ECDa (kh\u00F4ng d\u00F9ng thi\u1EBFt k\u1EBF k\u1EF9 thu\u1EADt)",
+      "k": 205,
+      "rho": 2700,
+      "cp": 900
+    },
+    "boundaries": [
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      },
+      {
+        "kind": "insulated",
+        "temperature": 20,
+        "h": 0
+      }
+    ],
+    "initial": {
+      "kind": "Uniform",
+      "background": 20,
+      "amplitude": 80,
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "radius": 0.015
+    },
+    "heater": {
+      "center": {
+        "x": 0.05,
+        "y": 0.05
+      },
+      "radius": 0.012,
+      "power": 10,
+      "enabled": true
+    },
+    "commands": [
+      {
+        "time": 2.35,
+        "heater": {
+          "center": {
+            "x": 0.05,
+            "y": 0.05
+          },
+          "radius": 0.012,
+          "power": 10,
+          "enabled": false
+        }
+      }
+    ],
+    "probes": [
+      {
+        "name": "T\u00E2m",
+        "position": {
+          "x": 0.05,
+          "y": 0.05
+        }
+      }
+    ],
+    "endTime": 10,
+    "snapshotInterval": 0.1,
+    "safetyFactor": 0.8,
+    "manualDt": null,
+    "maxCells": 200000,
+    "maxSnapshots": 2000,
+    "maxHistoryBytes": 134217728,
+    "maxSteps": 2000000
+  }
+}
