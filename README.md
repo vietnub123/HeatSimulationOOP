@@ -8,13 +8,9 @@
 |---|---|
 | Phạm vi, SI, giả thiết, giới hạn | [requirements](docs/requirements.md) |
 | Phương trình và công thức  | [theory](docs/theory.md) |
-| OOP, sở hữu dữ liệu, luồng thực thi | [architecture](docs/architecture.md) |
-| Tự xây lại theo từng mốc | [rebuild-guide](docs/rebuild-guide.md) |
-| Báo cáo LaTeX/PDF: kiến thức, ý tưởng và cách triển khai | [PDF](docs/latex/HeatSim-QuyTrinh.pdf), [nguồn và cách compile](docs/latex/README.md) |
+| OOP, sở hữu dữ liệu, luồng thực thi | [architecture](docs/design_overall) |
+| Báo cáo LaTeX/PDF: kiến thức, ý tưởng và cách triển khai | [PDF](docs/HeatSim-QuyTrinh.pdf) |
 | Kết quả, cách lặp lại, đối chiếu ngoài | [validation](docs/validation.md) |
-| Báo cáo CLI đã sinh | [report](artifacts/validation/report.md) |
-| Nguồn Mermaid và SVG | [diagrams](docs/diagrams/README.md) |
-| Trạng thái công việc | [progress](docs/progress.md) |
 
 Lịch sử được giới hạn bằng số snapshot và số byte ước lượng dữ liệu số, giữ t=0 và các mẫu mới nhất. Khi xem giữa hai mẫu, so sánh nội suy tuyến tính theo thời gian; nội suy qua khoảng lớn sau khi loại mẫu có thể thiếu chi tiết. Tài liệu [validation](docs/validation.md) phân biệt các bước đã chạy và các giới hạn chưa xác minh.
 
